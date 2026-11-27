@@ -1,8 +1,10 @@
 ﻿using OpenTK.Graphics.OpenGL;
+using SDSL;
 
 namespace SOE2D;
 
-public abstract class Mesh2D : IDisposable
+public abstract partial class Mesh2D
+	: VariantObject, IDisposable
 {
 	protected const int VertexSize = 2;
 	protected const int VertexStride = 2 * sizeof(float);
@@ -15,7 +17,7 @@ public abstract class Mesh2D : IDisposable
 	{
 		_handle = GL.GenVertexArray();
 	}
-	
+
 	~Mesh2D()
 	{
 		if (!_isDisposed)

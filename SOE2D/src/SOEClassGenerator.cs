@@ -11,5 +11,9 @@ public static class SOEClassGenerator
         
         NativeClassFactory.GenerateClass<PackedPartView>(assembly, PackedPartView.Class);
         NativeClassFactory.GenerateClass<Part>(assembly, Part.Class);
+        NativeClassFactory.GenerateClass<SpritePart>(assembly, SpritePart.Class);
+        
+        NativeClassFactory.GenerateClass<Mesh2D>(assembly, Mesh2D.Class);
+        NativeClassFactory.GenerateClass<QuadMesh>(assembly, QuadMesh.Class);
     }
 }

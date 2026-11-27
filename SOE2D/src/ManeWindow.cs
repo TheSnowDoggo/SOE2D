@@ -35,20 +35,20 @@ public class ManeWindow : GameWindow
 		
 		_program.LinkShaders(_shaders["shaders/.vert"], _shaders["shaders/.frag"]);
 
-		var mesh = new QuadMesh();
-		mesh.Create(100, 100);
-
-		_root = new SpritePart()
-		{
-			Mesh = mesh,
-			GlobalPosition = new Vector2(100, 100),
-		};
+		_root = new Part();
 
 		_viewport = new Viewport(_root, _program);
 		
 		_viewport.Resize(ClientSize);
 
 		RunScript(Path.Combine(_resourceDirectory, "scripts"));
+		
+		_root.Start();
+	}
+
+	protected override void OnUpdateFrame(FrameEventArgs args)
+	{
+		_root.Update(args.Time);
 	}
 
 	protected override void OnRenderFrame(FrameEventArgs args)

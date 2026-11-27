@@ -3,7 +3,8 @@ using SDSL;
 
 namespace SOE2D;
 
-public partial class Part : VariantObject
+public partial class Part
+	: VariantObject
 {
 	private readonly List<Part> _children = [];
 	
@@ -102,7 +103,7 @@ public partial class Part : VariantObject
 			}
 			else
 			{
-				_globalScale = _parent._globalScale + value;
+				_globalScale = _parent._globalScale * value;
 				UpdateChildrenScales();
 			}
 		}
@@ -112,7 +113,8 @@ public partial class Part : VariantObject
 	{
 		get => _globalScale;
 		// Call scale setter to update child scales
-		set => Scale += value - _globalScale;
+		set => Scale = _parent == null ?
+			value : value / _parent.GlobalScale;
 	}
 	
 	public float ZOffset { get; set; }
@@ -145,7 +147,7 @@ public partial class Part : VariantObject
 		child._globalRotation = _globalRotation + child._rotation;
 		child.UpdateChildrenRotations();
 
-		child._globalScale = _globalScale + child._scale;
+		child._globalScale = _globalScale * child._scale;
 		child.UpdateChildrenScales();
 	}
 	
@@ -215,6 +217,26 @@ public partial class Part : VariantObject
 
 	public virtual void Draw() { }
 
+	public void Start()
+	{
+		for (int i = 0; i < _children.Count; i++)
+		{
+			_children[i].Start();
+		}
+
+		UserComponent?.ObjectClass.FunctionMap["start"].MemberInvoke(UserComponent);
+	}
+
+	public void Update(double delta)
+	{
+		UserComponent?.ObjectClass.FunctionMap["update"].MemberInvoke(UserComponent, delta);
+
+		for (int i = 0; i < _children.Count; i++)
+		{
+			_children[i].Update(delta);
+		}
+	}
+
 	public override string ToString()
 	{
 		return $"{GetType().Name}<{Name}>";
@@ -248,7 +270,7 @@ public partial class Part : VariantObject
 		{
 			Part child = _children[i];
 
-			child._globalScale = _globalScale + child._scale;
+			child._globalScale = _globalScale * child._scale;
 			child.UpdateChildrenScales();
 		}
 	}

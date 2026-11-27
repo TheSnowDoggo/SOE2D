@@ -3,7 +3,8 @@ using OpenTK.Mathematics;
 
 namespace SOE2D;
 
-public sealed class QuadMesh : Mesh2D
+public sealed partial class QuadMesh
+	: Mesh2D
 {
 	private const int Vertices = 6;
 	
@@ -18,7 +19,7 @@ public sealed class QuadMesh : Mesh2D
 
 	public Vector2 Size => _size;
 
-	public unsafe void Create(Vector2 size)
+	public unsafe void Resize(Vector2 size)
 	{
 		ThrowIfDisposed();
 		
@@ -55,9 +56,9 @@ public sealed class QuadMesh : Mesh2D
 		_size = size;
 	}
 
-	public void Create(float width, float height)
+	public void Resize(float width, float height)
 	{
-		Create(new Vector2(width, height));
+		Resize(new Vector2(width, height));
 	}
 
 	public override void Draw()

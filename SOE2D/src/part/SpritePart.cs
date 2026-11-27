@@ -1,8 +1,14 @@
 namespace SOE2D;
 
-public class SpritePart : Part
+public partial class SpritePart : Part
 {
-    public Mesh2D Mesh { get; set; }
+    private Mesh2D _mesh;
+
+    public Mesh2D Mesh
+    {
+        get => _mesh;
+        set => _mesh = value;
+    }
 
     public override bool Drawable => Mesh != null;
 

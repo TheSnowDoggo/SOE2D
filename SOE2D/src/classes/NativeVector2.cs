@@ -3,7 +3,8 @@ using SDSL;
 
 namespace SOE2D;
 
-public class NativeVector2 : VariantObject
+public class NativeVector2
+	: VariantObject
 {
 	private Vector2 _value;
 	

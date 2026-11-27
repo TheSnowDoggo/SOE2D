@@ -19,6 +19,15 @@
       <Compile Update="src\part\Part.SDSL.cs">
         <DependentUpon>Part.cs</DependentUpon>
       </Compile>
+      <Compile Update="src\part\SpritePart.SDSL.cs">
+        <DependentUpon>SpritePart.cs</DependentUpon>
+      </Compile>
+      <Compile Update="src\mesh\Mesh2D.SDSL.cs">
+        <DependentUpon>Mesh2D.cs</DependentUpon>
+      </Compile>
+      <Compile Update="src\mesh\QuadMesh.SDSL.cs">
+        <DependentUpon>QuadMesh.cs</DependentUpon>
+      </Compile>
     </ItemGroup>
 
     <ItemGroup>
