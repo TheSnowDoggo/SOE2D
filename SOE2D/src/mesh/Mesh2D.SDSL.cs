@@ -6,5 +6,5 @@ public partial class Mesh2D
 {
     public static NativeClass Class { get; } = NativeClass.InheritObject("Mesh");
 	
-    public override VariantClass ObjectClass => Class;
+    public override VariantClass TypeClass => Class;
 }

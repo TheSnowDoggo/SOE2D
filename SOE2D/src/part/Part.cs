@@ -224,12 +224,12 @@ public partial class Part
 			_children[i].Start();
 		}
 
-		UserComponent?.ObjectClass.FunctionMap["start"].MemberInvoke(UserComponent);
+		UserComponent?.TypeClass.FunctionMap["start"].MemberInvoke(UserComponent);
 	}
 
 	public void Update(double delta)
 	{
-		UserComponent?.ObjectClass.FunctionMap["update"].MemberInvoke(UserComponent, delta);
+		UserComponent?.TypeClass.FunctionMap["update"].MemberInvoke(UserComponent, delta);
 
 		for (int i = 0; i < _children.Count; i++)
 		{

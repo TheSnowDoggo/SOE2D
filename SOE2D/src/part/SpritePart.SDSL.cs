@@ -6,7 +6,7 @@ public partial class SpritePart
 {
     public new static NativeClass Class { get; } = NativeClass.InheritCustom("SpritePart", Part.Class);
     
-    public override VariantClass ObjectClass => Class;
+    public override VariantClass TypeClass => Class;
 
     [PropertyExport("Mesh")]
     public Variant __mesh

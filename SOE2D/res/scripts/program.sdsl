@@ -1,58 +1,54 @@
-class Box : SpritePart {
-    const WIDTH = 64;
-    const HEIGHT = 64;
+class Program {
+    static func main(root) {
+        root.add_child(new Spinny());
+    }
+}
 
-    static var direction: Vector2 = new Vector2(1, 1).normalized();
-    static var speed: Number = 100;
-    
+class Spinny : Part {
+    const speed = 2;
+
+    static var origin: Vector2 = new Vector2(800, 600) * 0.5;
+
+    var sprite: SpritePart;
+    var t: Number;
+
     new() { }
 
     func start() {
-        mesh = new QuadMesh();
-        mesh.resize(WIDTH, HEIGHT);
-    }
-    
-    func update(delta) {
-        var new_position := position;
+        sprite = new SpritePart();
 
-        new_position += direction * speed * delta;
+        var mesh := new QuadMesh();
+        mesh.resize(64, 64);
 
-        if (direction.x > 0 and new_position.x >= 800 - WIDTH)
-            or (direction.x < 0 and new_position.x <= 0
-        ) {
-            direction.x = -direction.x;
-            speed += 100;
-        }
+        sprite.mesh = mesh;
 
-        if (direction.y > 0 and new_position.y >= 600 - HEIGHT)
-            or (direction.y < 0 and new_position.y <= 0
-        ) {
-            direction.y = -direction.y;
-            speed += 100;
-        }
-
-        position = new_position;
-    }
-}
-+= direction * speed * delta
-class Program {
-    static func main(root) {
-        root.add_child(new Box());
+        add_child(sprite);
     }
 
-    static func test() {
-        var part := new Part();
-        part.position = new Vector2(8, 2);
-        
-        var names := ["luna", "fluttershy", "twilight"];
-        
-        for name in names {
-            var child := new Part();
-            child.name = name;
-            
-            part.add_child(child);
-        }
-        
-        printl(part.find_first_child("twilight").global_position);
+    func update(delta: Number) {
+        var x := 256 * Math.sin(t * speed);
+        var y := 128 * Math.cos(t * speed);
+
+        position = origin + new Vector2(x, y);
+
+        rotation = t * speed;
+
+        sprite.modulate = mix_color(t);
+
+        scale = Vector2.One * Math.lerp(1, 2, nsin(t));
+
+        t += delta;
+    }
+
+    static func mix_color(t: Number) -> Color {
+        var r := nsin(t);
+        var g := nsin(t + 2 * Math.PI / 3);
+        var b := nsin(t + 4 * Math.PI / 3);
+
+        return new Color(r, g, b);
+    }
+
+    static func nsin(x: Number) -> Number {
+        return 0.5 + Math.sin(x) * 0.5;
     }
 }

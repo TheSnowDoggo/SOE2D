@@ -3,7 +3,8 @@ using SDSL;
 
 namespace SOE2D;
 
-public class NativeColor : VariantObject
+public class NativeColor
+	: VariantObject
 {
 	private Color4 _value;
 
@@ -19,10 +20,10 @@ public class NativeColor : VariantObject
 
 	public static NativeClass Class { get; } = NativeClass.InheritObject("Color");
 
-	public override VariantClass ObjectClass => Class;
+	public override VariantClass TypeClass => Class;
 
 	public Color4 Value => _value;
-	
+
 	public static Variant ToVariant(Color4 value)
 	{
 		return new NativeColor(value);
@@ -42,11 +43,11 @@ public class NativeColor : VariantObject
 		return new NativeColor(args[0].AsSingle(), args[1].AsSingle(), args[2].AsSingle(), alpha);
 	}
 
-	[PropertyExport]
-	public static Variant White => new NativeColor(Color4.White);
-	
-	[PropertyExport]
-	public static Variant Black => new NativeColor(Color4.Black);
+	[ConstantExport] public static readonly NativeColor White = new NativeColor(Color4.White);
+	[ConstantExport] public static readonly NativeColor Black = new NativeColor(Color4.Black);
+	[ConstantExport] public static readonly NativeColor Red   = new NativeColor(Color4.Red);
+	[ConstantExport] public static readonly NativeColor Green = new NativeColor(Color4.Green);
+	[ConstantExport] public static readonly NativeColor Blue  = new NativeColor(Color4.Blue);
 
 	[PropertyExport("Number")]
 	public Variant r

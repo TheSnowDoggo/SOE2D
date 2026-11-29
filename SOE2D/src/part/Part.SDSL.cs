@@ -6,7 +6,7 @@ public partial class Part
 {
 	public static NativeClass Class { get; } = NativeClass.InheritObject("Part");
 
-	public override VariantClass ObjectClass => Class;
+	public override VariantClass TypeClass => Class;
 
 	[PropertyExport("String")]
 	public Variant __name

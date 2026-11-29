@@ -20,7 +20,7 @@ public class NativeVector2
 	
 	public static NativeClass Class { get; } = NativeClass.InheritObject("Vector2");
 
-	public override VariantClass ObjectClass => Class;
+	public override VariantClass TypeClass => Class;
 
 	public Vector2 Value => _value;
 

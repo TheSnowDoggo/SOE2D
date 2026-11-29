@@ -6,7 +6,7 @@ public partial class QuadMesh
 {
     public new static NativeClass Class { get; } = NativeClass.InheritCustom("QuadMesh", Mesh2D.Class);
 
-    public override VariantClass ObjectClass => Class;
+    public override VariantClass TypeClass => Class;
     
     [PropertyExport("Vector2")]
     public Variant __size => NativeVector2.ToVariant(_size);

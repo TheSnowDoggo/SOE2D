@@ -15,7 +15,7 @@ public class PackedPartView : VariantObject, IReadOnlyCollection<Variant>
 	
 	public static NativeClass Class { get; } = NativeClass.InheritObject("PackedPartView");
 
-	public override VariantClass ObjectClass => Class;
+	public override VariantClass TypeClass => Class;
 
 	public int Count => _parts.Count;
 
