@@ -69,7 +69,7 @@ public class ManeWindow : GameWindow
 	
 	private void RunScript(string directory)
 	{
-		var assembly = new VariantAssembly();
+		var assembly = new VariantAssembly(SandboxFlags.All);
 
 		NativeClassFactory.GenenerateNativeClasses(assembly);
 		

@@ -1,10 +1,11 @@
 ﻿using SDSL;
+using SDSL.Native;
 
 namespace SOE2D;
 
 public partial class Part
 {
-	public static NativeClass Class { get; } = NativeClass.InheritObject("Part");
+	public static NativeClass Class { get; } = NativeClass.CreateCustom("Part", ObjectClass.Class);
 
 	public override VariantClass TypeClass => Class;
 

@@ -1,5 +1,6 @@
 ﻿using OpenTK.Mathematics;
 using SDSL;
+using SDSL.Native;
 
 namespace SOE2D;
 
@@ -18,7 +19,7 @@ public class NativeColor
 		_value = new Color4(r, g, b, a);
 	}
 
-	public static NativeClass Class { get; } = NativeClass.InheritObject("Color");
+	public static NativeClass Class { get; } = NativeClass.CreateCustom("Color", ObjectClass.Class);
 
 	public override VariantClass TypeClass => Class;
 
@@ -43,11 +44,11 @@ public class NativeColor
 		return new NativeColor(args[0].AsSingle(), args[1].AsSingle(), args[2].AsSingle(), alpha);
 	}
 
-	[ConstantExport] public static readonly NativeColor White = new NativeColor(Color4.White);
-	[ConstantExport] public static readonly NativeColor Black = new NativeColor(Color4.Black);
-	[ConstantExport] public static readonly NativeColor Red   = new NativeColor(Color4.Red);
-	[ConstantExport] public static readonly NativeColor Green = new NativeColor(Color4.Green);
-	[ConstantExport] public static readonly NativeColor Blue  = new NativeColor(Color4.Blue);
+	[PropertyExport] public static NativeColor White => new NativeColor(Color4.White);
+	[PropertyExport] public static NativeColor Black => new NativeColor(Color4.Black);
+	[PropertyExport] public static NativeColor Red => new NativeColor(Color4.Red);
+	[PropertyExport] public static NativeColor Green => new NativeColor(Color4.Green);
+	[PropertyExport] public static NativeColor Blue  => new NativeColor(Color4.Blue);
 
 	[PropertyExport("Number")]
 	public Variant r

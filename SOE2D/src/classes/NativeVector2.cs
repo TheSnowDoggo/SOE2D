@@ -1,5 +1,6 @@
 ﻿using OpenTK.Mathematics;
 using SDSL;
+using SDSL.Native;
 
 namespace SOE2D;
 
@@ -18,7 +19,7 @@ public class NativeVector2
 		_value = new Vector2(x, y);
 	}
 	
-	public static NativeClass Class { get; } = NativeClass.InheritObject("Vector2");
+	public static NativeClass Class { get; } = NativeClass.CreateCustom("Vector2", ObjectClass.Class);
 
 	public override VariantClass TypeClass => Class;
 

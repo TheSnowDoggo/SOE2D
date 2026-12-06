@@ -4,7 +4,7 @@ namespace SOE2D;
 
 public partial class SpritePart
 {
-    public new static NativeClass Class { get; } = NativeClass.InheritCustom("SpritePart", Part.Class);
+    public new static NativeClass Class { get; } = NativeClass.CreateCustom("SpritePart", Part.Class);
     
     public override VariantClass TypeClass => Class;
 

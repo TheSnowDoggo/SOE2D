@@ -13,7 +13,7 @@ public class PackedPartView : VariantObject, IReadOnlyCollection<Variant>
 		_parts = parts;
 	}
 	
-	public static NativeClass Class { get; } = NativeClass.InheritObject("PackedPartView");
+	public static NativeClass Class { get; } = NativeClass.CreateCustom("PackedPartView", ObjectClass.Class);
 
 	public override VariantClass TypeClass => Class;
 

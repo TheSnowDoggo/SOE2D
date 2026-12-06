@@ -4,7 +4,7 @@ namespace SOE2D;
 
 public partial class QuadMesh
 {
-    public new static NativeClass Class { get; } = NativeClass.InheritCustom("QuadMesh", Mesh2D.Class);
+    public new static NativeClass Class { get; } = NativeClass.CreateCustom("QuadMesh", Mesh2D.Class);
 
     public override VariantClass TypeClass => Class;
     
